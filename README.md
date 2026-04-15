@@ -1,5 +1,5 @@
 # BIRDS-IMAGE-CLASSIFICATION
-Implementation of a comprehensive image classification pipeline using a pre-trained neural network to classify different species of birds with accurancy 99%. Here's a brief description of the results along with the achieved accuracy percentage:
+Implementation of a comprehensive image classification pipeline using a pre-trained neural network to classify different species of birds with accuracy ~97%. Here's a brief description of the results along with the achieved accuracy percentage:
 
 Data Loading and Preprocessing:
 The code loads and preprocesses a dataset containing bird images, dividing it into training, testing, and validation sets.
@@ -27,7 +27,7 @@ The image classification pipeline demonstrates impressive performance in identif
 Initial training with data augmentation and feature extraction yields significant accuracy.
 Fine-tuning refines the model's performance, enhancing its accuracy even further.
 
-Accuracy Percentage: The accuracy achieved on the test set serves as a quantitative measure of success.![The-EfficientNetB0-network-architecture](https://github.com/kundankr4/BIRD-IMAGE-CLASSIFICATION-USING-VISION-TRANSFORMER/assets/126001733/4fb426fa-c120-468f-9e93-721a25be07e0)
+Accuracy Percentage: The accuracy achieved on the test set serves as a quantitative measure of success.![The-EfficientNetB3-network-architecture](https://github.com/kundankr4/BIRD-IMAGE-CLASSIFICATION-USING-VISION-TRANSFORMER/assets/126001733/4fb426fa-c120-468f-9e93-721a25be07e0)
 
 The model's final accuracy after fine-tuning is reported in the accuracy curve.
 The achieved accuracy percentage showcases the model's capability to accurately classify bird species, underscoring the effectiveness of transfer learning and fine-tuning techniques in complex image recognition tasks.

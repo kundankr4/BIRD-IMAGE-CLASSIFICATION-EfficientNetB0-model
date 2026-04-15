@@ -72,59 +72,56 @@ for i, row in test_df.sample(n=16).reset_index().iterrows():
     plt.axis('off')
 plt.show()
 
-# Commented out IPython magic to ensure Python compatibility.
-# %%time
-# 
-# BATCH_SIZE = 32
-# IMAGE_SIZE = (224, 224)
-# 
-# train_datagen = ImageDataGenerator(rotation_range = 10,
-# #                                    rescale = 1./255., # pretrained model already has rescale
-# #                                    width_shift_range = 0.2,
-# #                                    height_shift_range = 0.2,
-# #                                    shear_range = 0.2,
-# #                                    zoom_range = 0.2,
-#                                    horizontal_flip = True)
-# 
-# test_datagen = ImageDataGenerator() # rescale = 1./255.
-# 
-# # Split the data into three categories.
-# train_images = train_datagen.flow_from_dataframe(
-#     dataframe=train_df,
-#     directory="/content/",
-#     x_col='filepaths',
-#     y_col='labels',
-#     target_size=IMAGE_SIZE,
-#     color_mode='rgb',
-#     class_mode='categorical',
-#     batch_size=BATCH_SIZE,
-#     shuffle=True,
-#     seed=42,
-# )
-# 
-# val_images = test_datagen.flow_from_dataframe(
-#     dataframe=val_df,
-#     directory="/content/",
-#     x_col='filepaths',
-#     y_col='labels',
-#     target_size=IMAGE_SIZE,
-#     color_mode='rgb',
-#     class_mode='categorical',
-#     batch_size=BATCH_SIZE,
-#     shuffle=False
-# )
-# 
-# test_images = test_datagen.flow_from_dataframe(
-#     dataframe=test_df,
-#     directory="/content/",
-#     x_col='filepaths',
-#     y_col='labels',
-#     target_size=IMAGE_SIZE,
-#     color_mode='rgb',
-#     class_mode='categorical',
-#     batch_size=BATCH_SIZE,
-#     shuffle=False
-# )
+BATCH_SIZE = 32
+IMAGE_SIZE = (224, 224)
+
+train_datagen = ImageDataGenerator(rotation_range = 10,
+#                                    rescale = 1./255., # pretrained model already has rescale
+#                                    width_shift_range = 0.2,
+#                                    height_shift_range = 0.2,
+#                                    shear_range = 0.2,
+#                                    zoom_range = 0.2,
+                                   horizontal_flip = True)
+
+test_datagen = ImageDataGenerator() # rescale = 1./255.
+
+# Split the data into three categories.
+train_images = train_datagen.flow_from_dataframe(
+    dataframe=train_df,
+    directory="/content/",
+    x_col='filepaths',
+    y_col='labels',
+    target_size=IMAGE_SIZE,
+    color_mode='rgb',
+    class_mode='categorical',
+    batch_size=BATCH_SIZE,
+    shuffle=True,
+    seed=42,
+)
+
+val_images = test_datagen.flow_from_dataframe(
+    dataframe=val_df,
+    directory="/content/",
+    x_col='filepaths',
+    y_col='labels',
+    target_size=IMAGE_SIZE,
+    color_mode='rgb',
+    class_mode='categorical',
+    batch_size=BATCH_SIZE,
+    shuffle=False
+)
+
+test_images = test_datagen.flow_from_dataframe(
+    dataframe=test_df,
+    directory="/content/",
+    x_col='filepaths',
+    y_col='labels',
+    target_size=IMAGE_SIZE,
+    color_mode='rgb',
+    class_mode='categorical',
+    batch_size=BATCH_SIZE,
+    shuffle=False
+)
 
 # Load the pretained model
 pretrained_model = tf.keras.applications.efficientnet.EfficientNetB3(
@@ -293,7 +290,7 @@ plt.figure(figsize=(20,20))
 for i, row in Predictions[Predictions["Test Labels"] != Predictions["Prediction Labels"]].sort_values("Prediction Probability").tail(20).reset_index().iterrows():
     plt.subplot(5,4,i+1)
     image_path = row['Path']
-    image = Image.open("/kaggle/input/100-bird-species/"+image_path)
+    image = Image.open("/content/"+image_path)
     plt.imshow(image)
     plt.title(f'TRUE: {row["Test Classes"]} | PRED: {row["Prediction Classes"]}', fontsize=8)
     plt.axis('off')
